@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 20% 2%;
+    --foreground: 0 0% 100%;
+    --card: 240 20% 2%;
+    --card-foreground: 0 0% 100%;
+    --popover: 240 20% 2%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 160 60% 60%;
+    --primary-foreground: 240 20% 2%;
+    --secondary: 24 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 10% 15%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 320 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 10% 15%;
+    --input: 240 10% 15%;
+    --ring: 160 60% 60%;
+    --radius: 0.625rem;
+    --sidebar-background: 240 20% 2%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 160 60% 60%;
+    --sidebar-primary-foreground: 240 20% 2%;
+    --sidebar-accent: 240 10% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 240 10% 15%;
+    --sidebar-ring: 160 60% 60%;
+
+    --void: #050508;
+    --sage: #66CDAA;
+    --energy: #FF6600;
+    --magenta: #FF00CC;
+    --gold: #FFD700;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-void text-white font-body antialiased;
+    overflow-x: hidden;
+  }
+
+  * {
+    @apply border-border;
+    cursor: none;
+  }
+
+  ::selection {
+    background: var(--sage);
+    color: var(--void);
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Clash Display', system-ui, sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+  }
+
+  .font-data {
+    font-family: 'Space Mono', monospace;
+    font-weight: 400;
+  }
+
+  .liquid-glass {
+    background: rgba(255,255,255,0.01);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(6px) saturate(140%);
+    -webkit-backdrop-filter: blur(6px) saturate(140%);
+    border: none;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.1), 0 8px 32px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .liquid-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.15) 20%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.5) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0.25;
+  }
+
+  .liquid-glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(ellipse 90% 40% at 50% 0%, rgba(255,255,255,0.18) 0%, transparent 55%),
+                radial-gradient(ellipse 60% 35% at 65% 10%, rgba(255,255,255,0.08) 0%, transparent 50%);
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  .pixel-border {
+    border: 2px dashed rgba(255, 255, 255, 0.6);
+    transition: all 0.3s ease;
+  }
+
+  .pixel-border:hover {
+    border-color: var(--magenta);
+    transform: scale(1.05);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 40px rgba(102, 205, 170, 0.6), 0 0 80px rgba(102, 205, 170, 0.3);
+  }
+
+  .text-glow-gold {
+    text-shadow: 0 0 40px rgba(255, 215, 0, 0.6), 0 0 80px rgba(255, 215, 0, 0.3);
+  }
+
+  .text-glow-orange {
+    text-shadow: 0 0 40px rgba(255, 102, 0, 0.6), 0 0 80px rgba(255, 102, 0, 0.3);
+  }
+
+  .flashbang {
+    position: fixed;
+    inset: 0;
+    background-color: #ffffff;
+    pointer-events: none;
+    z-index: 9999;
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
